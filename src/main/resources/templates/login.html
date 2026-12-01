@@ -1,0 +1,169 @@
+```html
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Surprise</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+      background: white;
+      width: 380px;
+      max-width: 90%;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: appear 0.8s ease;
+    }
+
+    .icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #764ba2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 5px rgba(118,75,162,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 25px;
+      background: #764ba2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5b3686;
+      transform: translateY(-2px);
+    }
+
+    .message {
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .register {
+      margin-top: 25px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .register a {
+      color: #764ba2;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .register a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="icon">💜</div>
+
+  <h1>Welcome Back!</h1>
+  <p class="subtitle">Login to continue your journey</p>
+
+  <p class="message success"
+     th:if="${param.registered}">
+    Registration successful! Please login.
+  </p>
+
+  <p class="message error"
+     th:if="${param.error}">
+    Invalid username or password!
+  </p>
+
+  <form action="/login" method="post">
+
+    <input type="text"
+           name="username"
+           placeholder="Enter Username"
+           required>
+
+    <input type="password"
+           name="password"
+           placeholder="Enter Password"
+           required>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+  <div class="register">
+    Don't have an account?
+    <a href="/register">Create Account</a>
+  </div>
+
+</div>
+
+</body>
+</html>
+```

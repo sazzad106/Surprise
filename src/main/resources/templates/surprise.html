@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Surprise ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .card {
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: appear 1s ease;
+    }
+
+    h1 {
+      color: #764ba2;
+      font-size: 38px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+    }
+
+    .heart {
+      font-size: 60px;
+      animation: beat 1s infinite;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: #764ba2;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+    }
+
+    @keyframes beat {
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="heart">❤️</div>
+
+  <h1>Surprise!</h1>
+
+  <h2>Welcome, <span th:text="${username}"></span>!</h2>
+
+  <p>You made it! Your journey starts here.</p>
+
+  <a href="/logout">Logout</a>
+
+</div>
+
+</body>
+</html>
